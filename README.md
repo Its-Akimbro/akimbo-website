@@ -110,7 +110,17 @@ Both GitHub Environments already exist, with the settings below. The Cloudflare 
 | `CLOUDFLARE_ACCOUNT_ID` | Repository variable | repo settings | Not a secret. |
 | `POSTMARK_TOKEN`, `TURNSTILE_SECRET` | Worker secrets | Cloudflare | Set from the admin workstation with `pnpm exec wrangler secret put <NAME>`. They carry over to every uploaded version and never pass through CI. |
 
-Preview URLs must be enabled on the account's `workers.dev` subdomain. `wrangler.jsonc` sets `preview_urls: true` for the Worker. If no preview URL comes back, the upload job fails rather than ask for approval blind.
+Preview URLs (the dashboard calls them Version URLs) are a per-Worker setting, not an account one: `wrangler.jsonc` sets `preview_urls: true`, and the account only needs a `workers.dev` subdomain. `wrangler versions upload` prints a `Version Preview URL` line when they're on. If no preview URL comes back, the upload job fails rather than ask for approval blind.
+
+### First deploy, and changing the domains
+
+`wrangler versions upload` can't create the Worker, and neither it nor `versions deploy` changes the Worker's domains. The first time, after a disaster, and whenever `routes` in `wrangler.jsonc` changes, the owner runs this from `marketing/` on the admin workstation, logged in with `wrangler login`:
+
+```sh
+pnpm build && pnpm exec wrangler deploy
+```
+
+The apex and `www` are Custom Domains: Cloudflare makes their DNS records and certificates, and refuses if another record already holds either name. Once this runs, the built site is public on `akimbo.technology`, so the first run with the domains in place belongs to launch (#43). Every later release goes through the workflow.
 
 ## Portal edge Worker (`portal-edge/`)
 
