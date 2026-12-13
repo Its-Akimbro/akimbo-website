@@ -3,8 +3,18 @@
   "name": "akimbo-marketing",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
-  // Each `wrangler versions upload` from the release workflow gets a preview
-  // URL, which the owner checks before approving promotion.
+  // The apex and `www` as Custom Domains: Cloudflare makes their DNS records
+  // and certificates. `wrangler versions upload` and `versions deploy` never
+  // change these, so they take effect only when the owner runs
+  // `wrangler deploy` from the workstation (README, "First deploy").
+  "routes": [
+    { "pattern": "akimbo.technology", "custom_domain": true },
+    { "pattern": "www.akimbo.technology", "custom_domain": true }
+  ],
+  // The live Worker answers only on its domains. Each `wrangler versions
+  // upload` from the release workflow still gets a preview URL, which the
+  // owner checks before approving promotion.
+  "workers_dev": false,
   "preview_urls": true,
   "assets": {
     "directory": "./dist",
