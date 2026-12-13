@@ -7,9 +7,9 @@ import {
   DEVICE_COUNTS,
   HONEYPOT_FIELD,
   MAX_LENGTH,
-  TURNSTILE_SITE_KEY,
 } from "../contact-form";
 import { INVALID_BORDER } from "../error-styles";
+import { FORM_SITE_KEY } from "../form-site-key";
 import { AUDIT, count, formatUsd } from "../pricing";
 
 const input = `${INVALID_BORDER} mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-navy focus-visible:border-blue focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none`;
@@ -149,7 +149,7 @@ const optional = "font-normal text-muted";
     <input id="audit-website" name={HONEYPOT_FIELD} type="text" tabindex="-1" autocomplete="off" />
   </div>
 
-  <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY}></div>
+  <div class="cf-turnstile" data-sitekey={FORM_SITE_KEY}></div>
 
   <div>
     <button

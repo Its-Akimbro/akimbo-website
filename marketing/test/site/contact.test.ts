@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import type { HTMLElement } from "node-html-parser";
 import { createHarness } from "../worker/harness";
 import { isSitePath, links, pages, servedFile, SITE_ORIGIN, type Page } from "./dist";
+import { TURNSTILE_SITE_KEY } from "../../src/contact-form";
 
 const TURNSTILE = "https://challenges.cloudflare.com";
 const POSTMARK = "https://api.postmarkapp.com";
@@ -156,7 +157,7 @@ describe("/contact General enquiry form", () => {
   it("has a Turnstile widget", () => {
     const form = formTitled(page("/contact/"), "General enquiry");
 
-    expect(form.querySelector(".cf-turnstile[data-sitekey]")).not.toBeNull();
+    expect(form.querySelector(".cf-turnstile")?.getAttribute("data-sitekey")).toBe(TURNSTILE_SITE_KEY);
   });
 
   it("links to the Privacy Policy from the form", () => {
@@ -272,7 +273,7 @@ describe("/contact Book an audit form", () => {
   it("has a Turnstile widget", () => {
     const form = formTitled(page("/contact/"), "Book an audit");
 
-    expect(form.querySelector(".cf-turnstile[data-sitekey]")).not.toBeNull();
+    expect(form.querySelector(".cf-turnstile")?.getAttribute("data-sitekey")).toBe(TURNSTILE_SITE_KEY);
   });
 
   it("links to the Privacy Policy from the form", () => {

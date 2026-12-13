@@ -24,7 +24,7 @@ pnpm install
 | --- | --- |
 | `pnpm dev` | Astro dev server with hot reload, for working on pages. It doesn't run the Worker. |
 | `pnpm build` | Builds the static site into `dist/`. No server code is emitted. |
-| `pnpm preview` | Builds, then runs the Marketing Worker locally with `wrangler dev`, serving `dist/` as static assets the way production does. `/api/contact` needs test secrets in `marketing/.dev.vars`; the `run-site` skill (`.claude/skills/run-site/`) has the values and the checks to run. |
+| `pnpm preview` | Builds, then runs the Marketing Worker locally with `wrangler dev`, serving `dist/` as static assets the way production does. `/api/contact` needs test secrets in `marketing/.dev.vars`; the `run-site` skill (`.claude/skills/run-site/`) has the values and the checks to run. Run it as `PUBLIC_TURNSTILE_TEST_KEY=1 pnpm preview` so the forms use Cloudflare's test site key: the real widget refuses `localhost`. |
 
 To try the `www` redirect locally: `curl -i -H 'Host: www.akimbo.technology' http://localhost:8787/`.
 
@@ -108,7 +108,7 @@ Both GitHub Environments already exist, with the settings below. The Cloudflare 
 | `marketing-production` | GitHub Environment | repo settings | Deployment tags limited to `marketing/v*`. Required reviewer: the owner, with "Prevent self-review" off, since the owner both tags and approves. |
 | `CLOUDFLARE_API_TOKEN` | Environment secret | both Environments | The Workers-scoped deploy token (Workers Scripts and routes only). It is never a repository secret. List it in the expiry register. |
 | `CLOUDFLARE_ACCOUNT_ID` | Repository variable | repo settings | Not a secret. |
-| `POSTMARK_TOKEN`, `TURNSTILE_SECRET` | Worker secrets | Cloudflare | Set from the admin workstation with `pnpm exec wrangler secret put <NAME>`. They carry over to every uploaded version and never pass through CI. |
+| `POSTMARK_TOKEN`, `TURNSTILE_SECRET` | Worker secrets | Cloudflare | Set from the admin workstation with `pnpm exec wrangler secret put <NAME>`. They carry over to every uploaded version and never pass through CI. `secret put` refuses while the newest version isn't the live one (for example, after a rejected release): use `pnpm exec wrangler versions secret put <NAME>`, and the next release carries it. |
 
 Preview URLs (the dashboard calls them Version URLs) are a per-Worker setting, not an account one: `wrangler.jsonc` sets `preview_urls: true`, and the account only needs a `workers.dev` subdomain. `wrangler versions upload` prints a `Version Preview URL` line when they're on. If no preview URL comes back, the upload job fails rather than ask for approval blind.
 
