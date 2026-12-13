@@ -7,6 +7,8 @@ description: Run the Marketing Site locally (Worker, static assets and /api/cont
 
 `pnpm preview` builds `dist/` and runs the Marketing Worker with `wrangler dev`, the way production serves it. All commands run from `marketing/`.
 
+Always start it as `PUBLIC_TURNSTILE_TEST_KEY=1 pnpm preview`. The real Turnstile widget only works on `akimbo.technology`, so the forms would never get a token on `localhost`; the variable makes the build use Cloudflare's test site key (`src/form-site-key.ts`).
+
 ## 1. Test secrets
 
 The Worker needs `POSTMARK_TOKEN` and `TURNSTILE_SECRET`. Locally they come from `marketing/.dev.vars` (gitignored). Write it with test-only values when it doesn't exist:
@@ -15,14 +17,14 @@ The Worker needs `POSTMARK_TOKEN` and `TURNSTILE_SECRET`. Locally they come from
 printf 'TURNSTILE_SECRET=1x0000000000000000000000000000000AA\nPOSTMARK_TOKEN=POSTMARK_API_TEST\n' > .dev.vars
 ```
 
-- `1x0000000000000000000000000000000AA` is Cloudflare's always-passes Turnstile secret. It matches the test site key in `src/contact-form.ts`.
+- `1x0000000000000000000000000000000AA` is Cloudflare's always-passes Turnstile secret. It matches the test site key (`TURNSTILE_TEST_SITE_KEY` in `src/contact-form.ts`) that `PUBLIC_TURNSTILE_TEST_KEY=1` builds with.
 - `POSTMARK_API_TEST` makes Postmark accept and validate the email without delivering it. The Worker logs `"outcome":"sent"` with a message ID.
 
 Use only these values. Real secrets live in Cloudflare and are set from the admin workstation (README, "Secrets and settings the release needs").
 
 ## 2. Start the server
 
-Run `pnpm preview` in the background, then wait for its `Ready on http://localhost:8787` line.
+Run `PUBLIC_TURNSTILE_TEST_KEY=1 pnpm preview` in the background, then wait for its `Ready on http://localhost:8787` line.
 
 Stop it when done, then check that `curl http://localhost:8787/` no longer connects:
 

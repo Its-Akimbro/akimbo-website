@@ -35,12 +35,14 @@ export const HONEYPOT_FIELD = "website";
 export const TURNSTILE_FIELD = "cf-turnstile-response";
 
 /**
- * The Turnstile widget's public site key. PLACEHOLDER: this is Cloudflare's
- * always-passes test key. Replace it with the managed, non-interactive
- * widget's key for the apex hostname (#42) before launch (#43). With the
- * real Worker secret, test-key tokens fail siteverify, so this fails closed.
+ * The Turnstile widget's public site key: the Managed widget for
+ * `akimbo.technology` (#42). It only works on that hostname, so local runs
+ * build with Cloudflare's test key instead (`src/form-site-key.ts`).
  */
-export const TURNSTILE_SITE_KEY = "1x00000000000000000000AA";
+export const TURNSTILE_SITE_KEY = "0x4AAAAAAGtGqoPy6okPD-I3";
+
+/** Cloudflare's always-passes test site key, for local runs only. */
+export const TURNSTILE_TEST_SITE_KEY = "1x00000000000000000000AA";
 
 /**
  * The Book an audit form's answers to "roughly how many infrastructure
