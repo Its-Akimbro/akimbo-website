@@ -1,3 +1,9 @@
 allowBuilds:
   esbuild: true
   workerd: true
+
+overrides:
+  # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff: fixed
+  # in css-what 8.1, but astro's svgo still asks for css-select 6, which
+  # pins css-what 7. Drop this once svgo moves to css-select 7.
+  css-what: ^8.1.0
