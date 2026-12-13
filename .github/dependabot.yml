@@ -33,6 +33,10 @@ updates:
       # Kept in step with marketing/ (see above).
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      # Its major tracks the Node runtime (portal-edge/.nvmrc). Bump it
+      # by hand when .nvmrc moves to a new major (PR #58).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       portal-edge-deps:
         applies-to: version-updates
