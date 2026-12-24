@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isServiceSlug } from "../../src/services";
+import { PORTAL_LIVE } from "../../src/site";
 import {
   DIST,
   internalReferences,
@@ -66,18 +67,21 @@ describe("built site", () => {
     expect(missing).toEqual([]);
   });
 
-  it("links Log in to the Client Portal hostname on every page", () => {
-    const missing = pages()
-      .filter(
-        (page) =>
-          !links(page).some(
-            (link) => link.text === "Log in" && link.url.origin === PORTAL_ORIGIN,
-          ),
-      )
-      .map((page) => page.path);
+  // Both cases, so switching the portal on is one change to PORTAL_LIVE.
+  it(
+    PORTAL_LIVE
+      ? "links Log in to the Client Portal hostname on every page"
+      : "has no Log in link on any page until the Client Portal is live",
+    () => {
+      const withLogIn = pages()
+        .filter((page) =>
+          links(page).some((link) => link.text === "Log in" || link.url.origin === PORTAL_ORIGIN),
+        )
+        .map((page) => page.path);
 
-    expect(missing).toEqual([]);
-  });
+      expect(withLogIn).toEqual(PORTAL_LIVE ? pages().map((page) => page.path) : []);
+    },
+  );
 
   it("links to every legal page from the footer on every page", () => {
     const legalPages = ["Privacy Policy", "Website Terms", "Accessibility statement"];

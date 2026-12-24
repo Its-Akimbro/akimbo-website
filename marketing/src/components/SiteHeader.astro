@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import lockup from "../../../brand/lockup-colour-for-dark-bg.png";
 import AuditCta from "./AuditCta.astro";
-import { NAV, PORTAL_URL, SITE_NAME } from "../site";
+import { NAV, PORTAL_LIVE, PORTAL_URL, SITE_NAME } from "../site";
 ---
 
 <header class="bg-navy text-white">
@@ -18,7 +18,7 @@ import { NAV, PORTAL_URL, SITE_NAME } from "../site";
           <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
             {NAV.map((item) => (
               <li>
-                <a href={item.href} class="text-white hover:underline">
+                <a href={item.href} class="inline-block py-1 text-white hover:underline">
                   {item.label}
                 </a>
               </li>
@@ -27,8 +27,14 @@ import { NAV, PORTAL_URL, SITE_NAME } from "../site";
         </nav>
       )
     }
-    <div class="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
-      <a href={PORTAL_URL} class="text-sm font-medium text-white hover:underline">Log in</a>
+    <div class:list={["flex items-center justify-between gap-4 sm:w-auto sm:justify-end", PORTAL_LIVE && "w-full"]}>
+      {
+        PORTAL_LIVE && (
+          <a href={PORTAL_URL} class="inline-block py-1 text-sm font-medium text-white hover:underline">
+            Log in
+          </a>
+        )
+      }
       <AuditCta />
     </div>
   </div>
