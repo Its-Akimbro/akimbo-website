@@ -8,7 +8,7 @@ import {
   FOUNDER_STORY,
   YEARS_OF_EXPERIENCE,
 } from "../placeholders";
-import { SERVICE_AREA_MAP } from "../placeholder-assets";
+import serviceAreaMap from "../assets/service-area-map.svg";
 ---
 
 <BaseLayout
@@ -60,9 +60,9 @@ import { SERVICE_AREA_MAP } from "../placeholder-assets";
       </div>
       <figure>
         <img
-          src={SERVICE_AREA_MAP.src}
-          width={SERVICE_AREA_MAP.width}
-          height={SERVICE_AREA_MAP.height}
+          src={serviceAreaMap.src}
+          width={serviceAreaMap.width}
+          height={serviceAreaMap.height}
           alt={`Map of Akimbo's on-site service area: ${CITY_REGION}`}
           loading="lazy"
           class="h-auto w-full rounded-lg"
