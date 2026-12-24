@@ -40,7 +40,14 @@ const reasons = [
 <BaseLayout>
   <section class="bg-navy text-white">
     <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-      <h1 class="max-w-3xl text-display">Managed networks and servers for small businesses in {CITY_REGION}</h1>
+      <h1 class="max-w-4xl text-display text-balance">
+        Managed networks and servers for small businesses in {
+          // Browsers may break a line after a hyphen, which would split "Winston-Salem".
+          CITY_REGION.split(/(\S+-\S+)/).map((part) =>
+            part.includes("-") ? <span class="whitespace-nowrap">{part}</span> : part,
+          )
+        }
+      </h1>
       <p class="mt-5 max-w-2xl text-lg">
         Reliable Wi-Fi, secure firewalls, servers with backups checked, and documentation you can actually read. Start with a
         fixed-price audit so you know exactly what you've got.
