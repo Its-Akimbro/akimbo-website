@@ -18,6 +18,10 @@ import { CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from "../site";
     why, who handles it for us and how long we keep it. It covers this website,
     <code>akimbo.technology</code>, and our Client Portal at <code>portal.akimbo.technology</code>.
   </p>
+  <p>
+    The Client Portal isn’t open yet. What this policy says about it, and about the server and
+    backups behind it, applies from the day it opens.
+  </p>
 
   <h2>Who we are</h2>
   <p>
@@ -31,15 +35,17 @@ import { CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from "../site";
 
   <h3>When you use our contact form</h3>
   <p>
-    The form asks for your name, email address, business name and town, and, depending on what
-    you’re asking about, your phone number, the rough number of devices you have, the service
-    you’re interested in, when suits you, and your message.
+    Our forms ask for your name and email address and, depending on what you’re asking about,
+    your business name, town, phone number, the rough number of devices you have, the service
+    you’re interested in, when suits you, and your message or notes. Optional fields are marked.
   </p>
   <p>
     When you send it, our form handler (a small program that runs on Cloudflare) checks it and
     sends its contents as one email, through Postmark, to our <code>{CONTACT_EMAIL}</code>
-    mailbox. The form handler stores nothing. Its logs record only whether the message was sent
-    and Postmark’s reference number for it, never what you typed. We send no automatic reply: the
+    mailbox. To check that you’re a person, it also sends your IP address to Cloudflare Turnstile.
+    The form handler stores nothing. Its logs record only what happened to the message (for
+    example, that it was sent or failed a check) and Postmark’s reference number for it, never
+    what you typed. Postmark keeps a copy of the email for 45 days. We send no automatic reply: the
     only email you’ll get is a reply from a person.
   </p>
 
@@ -71,7 +77,8 @@ import { CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from "../site";
   <p>
     The contact page, and only that page, loads Cloudflare Turnstile, which checks that a form is
     being sent by a person and not a bot. It does this by looking at information about your
-    browser and device, without asking you to solve a puzzle.
+    browser and device, including your IP address. Usually you don’t have to do anything, though
+    it may ask you to tick a box.
   </p>
   <p>
     We don’t use analytics on the site today. If we add them, we’ll use a tool that sets no
@@ -113,7 +120,8 @@ import { CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from "../site";
     </li>
     <li>
       <strong>Postmark</strong>: delivers the emails our contact form and the Client Portal send.
-      Postmark’s open and click tracking is turned off for all of our email.
+      Postmark’s open and click tracking is turned off for all of our email. It keeps a copy of
+      each email for 45 days.
     </li>
     <li>
       <strong>Microsoft 365</strong>: our email, shared mailbox and documents.
@@ -161,6 +169,7 @@ import { CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from "../site";
     <li>
       <strong>Enquiries and email:</strong> as long as we need them to answer you and keep our
       business records. Ask us and we’ll delete an enquiry that didn’t lead to any work.
+      Postmark’s copy of an email our contact form sends is deleted after 45 days.
     </li>
     <li>
       <strong>Network audits:</strong> if you buy a network audit and don’t go on to a plan, we
