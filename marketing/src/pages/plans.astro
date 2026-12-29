@@ -5,6 +5,7 @@ import AuditCta from "../components/AuditCta.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
   AUDIT,
+  AUDIT_CREDIT_PLANS_TEXT,
   CONTRACT,
   CURRENCY,
   EXIT_HANDOVER,
@@ -280,8 +281,8 @@ const sectionClass = "mx-auto max-w-6xl px-4 py-10 sm:px-6";
       <h2 id="start">Every plan starts with an audit</h2>
       <p class="mt-4 max-w-3xl">
         The Network Audit is {formatUsd(AUDIT.price)}, fixed, for {count(AUDIT.sites, "site", "sites")} with up to {AUDIT.maxDevices}{" "}
-        infrastructure devices. The report is yours to keep. If you sign a Plan or a project from it
-        within {AUDIT.creditWindowDays} days, the full fee is credited.
+        infrastructure devices. The report is yours to keep. Sign a {AUDIT_CREDIT_PLANS_TEXT} Plan
+        within {AUDIT.creditWindowDays} days and you get the full fee back over your first {AUDIT.creditMonths} months.
       </p>
       <AuditCta class="mt-6" />
     </div>

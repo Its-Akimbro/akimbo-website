@@ -65,6 +65,14 @@ describe("home page", () => {
     expect(steps.map((step) => text(step.querySelector("h3")!))).toEqual(["Audit", "Fix", "Run"]);
   });
 
+  it("offers the audit credit on Managed Plans only, never on projects", () => {
+    const [, fix, run] = region(home(), "How it works").querySelectorAll("ol > li").map(text);
+
+    expect(fix).not.toMatch(/credit|fee back/i);
+    expect(run).toMatch(/sign a Managed or Managed \+ Servers Plan within 60 days/i);
+    expect(run).toMatch(/full audit fee back over your first 12 months/i);
+  });
+
   it("gives three reasons to choose Akimbo: specialists, documented in the Client Portal, local and remote", () => {
     const points = region(home(), "Why Akimbo").querySelectorAll("li").map(text);
 

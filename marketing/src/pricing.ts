@@ -17,8 +17,12 @@ export const AUDIT = {
   /** Each extra site or further block of devices is quoted from this. */
   addOnFrom: 500,
   addOnDeviceBlock: 25,
-  /** The full fee is credited if a Plan or project is signed within this window. */
+  /** The full fee is credited if a Plan on one of `creditTiers` is signed within this window. */
   creditWindowDays: 60,
+  /** The credit is spread evenly over this many months, and stops if the Plan does. */
+  creditMonths: 12,
+  /** The tiers that earn the credit. Essentials and projects don't. */
+  creditTiers: ["managed", "managed-servers"],
   walkthroughMinutes: { min: 60, max: 90 },
 } as const;
 
@@ -163,6 +167,9 @@ export const SERVER_TIER = TIERS.find((t) => t.coversServers)!;
 export function tier(id: TierId): Tier {
   return TIERS.find((t) => t.id === id)!;
 }
+
+/** "Managed or Managed + Servers": the Plans that earn the audit credit. */
+export const AUDIT_CREDIT_PLANS_TEXT = AUDIT.creditTiers.map((id) => tier(id).name).join(" or ");
 
 /** What a Customer's Plan covers: one tier across all its sites. */
 export interface PlanSpec {
