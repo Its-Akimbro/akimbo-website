@@ -18,7 +18,7 @@ export const FOUNDER_STORY =
   "I've looked after networks for hospitals and clinics, and for businesses large and small.";
 export const YEARS_OF_EXPERIENCE = "7";
 /** Where Akimbo works on site, e.g. a city or region name. */
-export const CITY_REGION = "Winston-Salem and Greensboro, NC";
+export const CITY_REGION = "Winston-Salem, NC";
 export const CERTIFICATIONS = [
   "Cisco CCNP Enterprise",
   "Cisco CCNA",
