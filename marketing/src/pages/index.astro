@@ -2,7 +2,7 @@
 import AuditCta from "../components/AuditCta.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { CERTIFICATIONS, CITY_REGION, FOUNDER_NAME, FOUNDER_PHOTO, YEARS_OF_EXPERIENCE } from "../placeholders";
-import { AUDIT, formatUsd } from "../pricing";
+import { AUDIT, AUDIT_CREDIT_PLANS_TEXT, formatUsd } from "../pricing";
 import { SERVICE_SUMMARIES } from "../service-summaries";
 import { AUDIT_CTA } from "../site";
 
@@ -13,11 +13,11 @@ const steps = [
   },
   {
     title: "Fix",
-    body: `Bigger fixes the audit turns up get a fixed-price quote, with no obligation, and smaller ones are billed by the hour. Sign a Plan, or a project quoted from the audit, within ${AUDIT.creditWindowDays} days and the full audit fee is credited.`,
+    body: "Bigger fixes the audit turns up get a fixed-price quote, with no obligation, and smaller ones are billed by the hour.",
   },
   {
     title: "Run",
-    body: "A monthly Plan keeps it that way: monitored, updated and documented in the Client Portal.",
+    body: `A monthly Plan keeps it that way: monitored, updated and documented in the Client Portal. Sign a ${AUDIT_CREDIT_PLANS_TEXT} Plan within ${AUDIT.creditWindowDays} days and you get the full audit fee back over your first ${AUDIT.creditMonths} months.`,
   },
 ];
 

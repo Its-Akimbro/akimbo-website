@@ -75,6 +75,13 @@ describe("/plans", () => {
     expect(total).toBeLessThanOrEqual(940);
   });
 
+  it("says which Plans give the audit fee back, and over how long", () => {
+    const start = text(region(plans(), "Every plan starts with an audit"));
+
+    expect(start).toMatch(/sign a Managed or Managed \+ Servers Plan within 60 days/i);
+    expect(start).toMatch(/full fee back over your first 12 months/i);
+  });
+
   it("says prices are in USD, exclude sales tax, and when they were set", () => {
     const content = text(plans().html);
 

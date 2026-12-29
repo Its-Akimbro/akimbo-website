@@ -61,13 +61,18 @@ describe("/services/network-audit", () => {
     expect(text(audit().html)).toMatch(/report is yours to keep, whether or not you hire us/i);
   });
 
-  it("credits the full fee against first Plan invoices or a project, within the credit window", () => {
+  it("gives the full fee back over the first 12 months of a Managed or Managed + Servers Plan signed within 60 days", () => {
     const after = text(region(audit(), "After the audit"));
 
-    expect(after).toMatch(/full fee is credited/i);
-    expect(after).toMatch(/first Plan invoices/i);
-    expect(after).toMatch(/project quoted from the audit/i);
-    expect(after).toContain(`within ${AUDIT.creditWindowDays} days`);
+    expect(after).toMatch(/sign a Managed or Managed \+ Servers Plan within 60 days/i);
+    expect(after).toMatch(/full fee back over your first 12 months/i);
+  });
+
+  it("says when the credit stops, and what it doesn't cover", () => {
+    const after = text(region(audit(), "After the audit"));
+
+    expect(after).toMatch(/if you cancel[^.]*remaining credits stop/i);
+    expect(after).toMatch(/doesn't apply to Essentials or to projects/i);
   });
 
   it("says the inventory comes with the report and goes live in the Client Portal on a Plan", () => {
