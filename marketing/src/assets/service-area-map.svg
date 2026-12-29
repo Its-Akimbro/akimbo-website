@@ -1,20 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" font-family="Inter, ui-sans-serif, system-ui, sans-serif">
-  <!-- A sketch, not a survey: towns are placed by latitude and longitude, and I-40 is simplified from US Census TIGER road data (public domain). -->
+  <!-- A sketch, not a survey: towns are placed by latitude and longitude, and I-40 is simplified from US Census TIGER road data (public domain). The circle is the smallest that holds all of Forsyth County, about 15 miles in radius. -->
   <rect width="800" height="440" fill="#f8fafc"/>
-  <circle cx="400" cy="205" r="136" fill="#2859b6" fill-opacity="0.12" stroke="#2859b6" stroke-width="2.5"/>
-  <path d="M-24 465 L8 449 L18 442 L33 435 L70 413 L141 361 L176 327 L221 311 L234 303 L260 287 L277 272 L322 239 L328 239 L344 246 L368 250 L387 245 L396 246 L404 245 L428 253 L441 254 L460 243 L472 244 L499 234 L536 234 L548 224 L562 224 L594 217 L612 209 L618 208 L690 235 L705 244 L713 246 L755 265 L766 265 L781 269 L811 285 L825 282" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linejoin="round"/>
-  <g transform="translate(690 235)">
+  <circle cx="400" cy="220" r="200" fill="#2859b6" fill-opacity="0.12" stroke="#2859b6" stroke-width="2.5"/>
+  <path d="M-19 513 L10 499 L21 485 L34 480 L52 466 L74 462 L86 454 L107 444 L154 416 L210 375 L238 349 L272 336 L282 330 L302 318 L316 306 L350 281 L355 281 L367 286 L387 289 L400 285 L414 285 L432 291 L443 292 L457 283 L466 284 L487 277 L516 276 L526 269 L536 269 L561 263 L579 256 L635 277 L647 284 L686 300 L694 301 L706 304 L731 316 L748 311 L760 303 L774 302 L804 293 L820 291" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linejoin="round"/>
+  <g transform="translate(690 301)">
     <rect x="-30" y="-14" width="60" height="28" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
     <text y="6" text-anchor="middle" font-size="17" font-weight="600" fill="#475569">I-40</text>
   </g>
   <g fill="#64748b">
-    <circle cx="562" cy="182" r="5"/>
-    <circle cx="627" cy="375" r="5"/>
+    <circle cx="536" cy="236" r="5"/>
+    <circle cx="309" cy="325" r="5"/>
+    <circle cx="282" cy="256" r="5"/>
+    <circle cx="587" cy="385" r="5"/>
   </g>
   <g font-size="18" fill="#475569" text-anchor="middle">
-    <text x="549" y="168" text-anchor="start">Kernersville</text>
-    <text x="627" y="403">High Point</text>
+    <text x="544" y="222">Kernersville</text>
+    <text x="346" y="347">Clemmons</text>
+    <text x="282" y="280">Lewisville</text>
+    <text x="587" y="412">High Point</text>
+    <text x="400" y="100" font-size="20" font-weight="600">Forsyth County</text>
   </g>
-  <circle cx="400" cy="205" r="9" fill="#0d213c"/>
-  <text x="400" y="181" font-size="26" font-weight="700" fill="#0d213c" text-anchor="middle">Winston-Salem</text>
+  <circle cx="411" cy="254" r="9" fill="#0d213c"/>
+  <text x="374" y="229" font-size="26" font-weight="700" fill="#0d213c" text-anchor="middle">Winston-Salem</text>
 </svg>

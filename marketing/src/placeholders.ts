@@ -17,8 +17,10 @@ export const FOUNDER_PHOTO = placeholder("Founder photo");
 export const FOUNDER_STORY =
   "I've looked after networks for hospitals and clinics, and for businesses large and small.";
 export const YEARS_OF_EXPERIENCE = "7";
-/** Where Akimbo works on site, e.g. a city or region name. */
+/** The city Akimbo serves, as headings name it. */
 export const CITY_REGION = "Winston-Salem, NC";
+/** Where Akimbo works on site, as the service-area map draws it. */
+export const SERVICE_AREA = "Winston-Salem and the rest of Forsyth County";
 export const CERTIFICATIONS = [
   "Cisco CCNP Enterprise",
   "Cisco CCNA",

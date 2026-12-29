@@ -6,6 +6,7 @@ import {
   CITY_REGION,
   FOUNDER_NAME,
   FOUNDER_STORY,
+  SERVICE_AREA,
   YEARS_OF_EXPERIENCE,
 } from "../placeholders";
 import serviceAreaMap from "../assets/service-area-map.svg";
@@ -58,7 +59,7 @@ import serviceAreaMap from "../assets/service-area-map.svg";
       <div>
         <h2 id="service-area">Where we work</h2>
         <p class="mt-4">
-          We come on site anywhere in {CITY_REGION}, shown on the map, and manage networks remotely wherever you are.
+          We come on site anywhere in {SERVICE_AREA}, shown on the map, and manage networks remotely wherever you are.
         </p>
         <p class="mt-4">Not sure whether you're covered? Ask when you book and we'll tell you.</p>
       </div>
@@ -67,7 +68,7 @@ import serviceAreaMap from "../assets/service-area-map.svg";
           src={serviceAreaMap.src}
           width={serviceAreaMap.width}
           height={serviceAreaMap.height}
-          alt={`Map of Akimbo's on-site service area: ${CITY_REGION}`}
+          alt={`Map of Akimbo's on-site service area: ${SERVICE_AREA}`}
           loading="lazy"
           class="h-auto w-full rounded-lg"
         />

@@ -1,7 +1,7 @@
 ---
 import AuditCta from "../components/AuditCta.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { CERTIFICATIONS, CITY_REGION, FOUNDER_NAME, FOUNDER_PHOTO, YEARS_OF_EXPERIENCE } from "../placeholders";
+import { CERTIFICATIONS, CITY_REGION, FOUNDER_NAME, FOUNDER_PHOTO, SERVICE_AREA, YEARS_OF_EXPERIENCE } from "../placeholders";
 import { AUDIT, formatUsd } from "../pricing";
 import { SERVICE_SUMMARIES } from "../service-summaries";
 import { AUDIT_CTA } from "../site";
@@ -32,7 +32,7 @@ const reasons = [
   },
   {
     title: "Local and remote",
-    body: `On site across ${CITY_REGION} when it's needed, and remote support wherever you are.`,
+    body: `On site across ${SERVICE_AREA} when it's needed, and remote support wherever you are.`,
   },
 ];
 ---

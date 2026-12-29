@@ -121,16 +121,21 @@ describe("built site", () => {
     expect(maps.filter((url) => !isSameSite(url) || !servedFile(url.pathname))).toEqual([]);
   });
 
-  it("names Winston-Salem as the area it serves, and Greensboro nowhere, the map included", () => {
+  it("says it works on site across Forsyth County, and names Greensboro nowhere, the map included", () => {
     const about = pages().find((page) => page.path === "/about/")!;
     const map = about.html
       .querySelectorAll("img")
-      .find((img) => /service area: Winston-Salem, NC$/.test(img.getAttribute("alt") ?? ""));
-    expect(map, "no Winston-Salem map on /about/").toBeDefined();
+      .find((img) => /service area: Winston-Salem and the rest of Forsyth County$/.test(img.getAttribute("alt") ?? ""));
+    expect(map, "no Forsyth County map on /about/").toBeDefined();
     const mapUrl = new URL(map!.getAttribute("src")!, SITE_ORIGIN);
     const drawing = readFileSync(join(DIST, mapUrl.pathname), "utf8");
 
-    expect(drawing).toContain("Winston-Salem");
+    expect(readableText(about).join(" ")).toContain(
+      "on site anywhere in Winston-Salem and the rest of Forsyth County",
+    );
+    for (const place of ["Forsyth County", "Winston-Salem", "Kernersville", "Clemmons", "Lewisville"]) {
+      expect(drawing).toContain(place);
+    }
     expect(drawing).not.toContain("Greensboro");
     expect(
       pages()

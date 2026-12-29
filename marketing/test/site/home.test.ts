@@ -73,6 +73,7 @@ describe("home page", () => {
     expect(points[1]).toMatch(/documented/i);
     expect(points[1]).toMatch(/Client Portal/);
     expect(points[2]).toMatch(/local and remote/i);
+    expect(points[2]).toContain("On site across Winston-Salem and the rest of Forsyth County");
   });
 
   it("has a founder trust strip with the founder's name and photo, linking to About", () => {
