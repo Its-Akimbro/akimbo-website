@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CITY_REGION, FOUNDER_NAME, FOUNDER_PHOTO } from "../../src/placeholders";
+import { FOUNDER_NAME, FOUNDER_PHOTO } from "../../src/placeholders";
 import { AUDIT } from "../../src/pricing";
 import { dollarAmounts, isSitePath, links, page, region, sitePath, text } from "./dist";
 import { unpublishedAmounts } from "./prices";
@@ -23,7 +23,14 @@ describe("home page", () => {
 
     expect(h1).toHaveLength(1);
     expect(text(h1[0])).toMatch(/networks and servers for small businesses in/i);
-    expect(text(h1[0])).toContain(CITY_REGION);
+    expect(text(h1[0])).toContain("in Winston-Salem, NC");
+  });
+
+  it("says at the top that Akimbo works alongside the business's own IT person", () => {
+    const top = text(home().html.querySelector("main > section")!);
+
+    expect(top).toMatch(/your IT person keeps the users and the help desk/i);
+    expect(top).toMatch(/we look after the firewall, switches, Wi-Fi and servers/i);
   });
 
   it("shows a tile per service, the Network Audit first, each linking on", () => {

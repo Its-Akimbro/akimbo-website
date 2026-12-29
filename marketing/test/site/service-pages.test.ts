@@ -48,3 +48,12 @@ describe.each(EXPECTED_SERVICE_PAGES)("service page $path", ({ path, slug }) => 
     ).toBe(true);
   });
 });
+
+describe("managed networking page", () => {
+  it("is for businesses with an IT person but no network specialist", () => {
+    const main = builtPage("/services/managed-networking/").html.querySelector("main")!;
+
+    expect(main.textContent).toMatch(/someone looking after IT, but no network specialist/i);
+    expect(main.textContent).not.toMatch(/no one in-house/i);
+  });
+});

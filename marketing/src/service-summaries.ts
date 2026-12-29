@@ -46,7 +46,7 @@ export const SERVICE_SUMMARIES: readonly ServiceSummary[] = [
   },
   withPage("managed-networking", {
     tagline: "Your firewall, switches and Wi-Fi monitored, updated and looked after.",
-    fit: "you want someone watching the network so you don't have to.",
+    fit: "you have an IT person, but no network specialist.",
     billing: `Monthly on any Plan, from ${formatUsd(tier("essentials").fromPerSite)} a site`,
   }),
   withPage("servers-virtualisation", {
