@@ -20,6 +20,9 @@ export const PORTAL_LIVE: boolean = false;
 
 export const CONTACT_EMAIL = "hello@akimbo.technology";
 
+/** Where Akimbo works on site, as the service-area map draws it. */
+export const SERVICE_AREA = "Winston-Salem and the rest of Forsyth County";
+
 export { MAILING_ADDRESS, PHONE_NUMBER } from "./placeholders";
 
 /** The primary call to action on every page. */

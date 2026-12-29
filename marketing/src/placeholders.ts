@@ -19,8 +19,6 @@ export const FOUNDER_STORY =
 export const YEARS_OF_EXPERIENCE = "7";
 /** The city Akimbo serves, as headings name it. */
 export const CITY_REGION = "Winston-Salem, NC";
-/** Where Akimbo works on site, as the service-area map draws it. */
-export const SERVICE_AREA = "Winston-Salem and the rest of Forsyth County";
 export const CERTIFICATIONS = [
   "Cisco CCNP Enterprise",
   "Cisco CCNA",
