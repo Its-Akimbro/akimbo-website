@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from "../site";
 <LegalLayout
   title="Accessibility statement"
   description="Akimbo Technology's accessibility statement and how to report a barrier."
-  effectiveDate="2026-11-24"
+  effectiveDate="2026-12-23"
 >
   <p>
     {LEGAL_NAME} wants everyone to be able to use this website, including people who use a
@@ -17,8 +17,7 @@ import { CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from "../site";
   <p>
     We aim for the site to meet the
     <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a>
-    at level AA. We plan to hold the Client Portal at <code>portal.akimbo.technology</code> to the
-    same standard.
+    at level AA. We plan to hold the Client Portal, which isn’t open yet, to the same standard.
   </p>
 
   <h2>What we do</h2>
@@ -28,7 +27,10 @@ import { CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from "../site";
       Every page can be used with a keyboard alone, and a “Skip to content” link is the first
       thing a keyboard user reaches.
     </li>
-    <li>We check the contrast of our text and background colour pairs against WCAG AA.</li>
+    <li>
+      We check the contrast of our text, buttons and form fields against WCAG AA, and that pages
+      still work on a narrow screen without scrolling sideways, except for wide tables.
+    </li>
     <li>
       Our contact form doesn’t use a puzzle CAPTCHA, and if sending it fails you can email us
       instead.
@@ -38,9 +40,9 @@ import { CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from "../site";
   <h2>Known gaps</h2>
   <ul>
     <li>
-      We check the site by hand: the keyboard path through every page and the contrast of our
-      colour pairs. It has not yet had a screen-reader review or an independent accessibility
-      audit.
+      In December 2026 we tested every page in one browser, Chrome, for keyboard use, visible
+      focus and contrast, using scripted checks. The site has not yet had a screen-reader review,
+      testing by people who use assistive technology, or an independent accessibility audit.
     </li>
     <li>
       The contact form uses Cloudflare Turnstile, a third-party service, to stop spam. It

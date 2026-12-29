@@ -33,6 +33,8 @@ describe("legal pages", () => {
       ["says Postmark open and click tracking is off", /open and click tracking[^.]*\boff\b/i],
       ["names Microsoft 365", /Microsoft 365/],
       ["says the contact form stores nothing", /stores nothing/i],
+      ["gives Postmark's retention", /Postmark keeps a copy[^.]*45 days/i],
+      ["says the Client Portal isn't open yet", /Client Portal isn’t open yet/],
       ["says no auto-reply is sent", /no (automatic reply|auto-reply)/i],
       ["says personal information is not sold", /do not sell/i],
       ["gives the audit retention", /90 days after/i],
