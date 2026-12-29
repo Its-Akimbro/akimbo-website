@@ -12,6 +12,11 @@ export const SITE_URL = "https://akimbo.technology/";
 
 /** The Client Portal is a separate app on its own hostname (ADR 0001). */
 export const PORTAL_URL = "https://portal.akimbo.technology/";
+/**
+ * Whether the Client Portal is up. The header's "Log in" link shows only once
+ * it is, so no page links to a hostname that doesn't answer.
+ */
+export const PORTAL_LIVE: boolean = false;
 
 export const CONTACT_EMAIL = "hello@akimbo.technology";
 

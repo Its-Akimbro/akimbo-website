@@ -3,7 +3,8 @@
 // finds them all before launch. The smoke test fails on any other
 // bracketed text, so a placeholder can't slip in marked some other way.
 
-// Placeholder images are in `placeholder-assets.ts`; see the note there.
+// Keep image imports out of this file: the Marketing Worker imports it (via
+// `site.ts`), and the Worker's bundler has no loader for images.
 
 /** Marks content the owner still has to supply. */
 export function placeholder(what: string): string {

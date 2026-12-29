@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+  <!-- A sketch, not a survey: towns are placed by latitude and longitude, I-40 is approximate. -->
+  <rect width="800" height="440" fill="#f8fafc"/>
+  <g fill="#2859b6" fill-opacity="0.12" stroke="#2859b6" stroke-width="2.5">
+    <circle cx="185" cy="191" r="136"/>
+    <circle cx="615" cy="223" r="136"/>
+  </g>
+  <path d="M-77 262 C-52 255 31 228 75 221 C119 214 152 222 185 221 C218 220 247 220 275 217 C303 214 319 201 351 200 C383 199 433 200 465 209 C497 218 517 244 541 256 C565 268 580 279 607 279 C634 279 654 265 702 256 C750 247 860 232 892 227" fill="none" stroke="#94a3b8" stroke-width="5"/>
+  <g transform="translate(400 204)">
+    <rect x="-30" y="-14" width="60" height="28" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+    <text y="6" text-anchor="middle" font-size="17" font-weight="600" fill="#475569">I-40</text>
+  </g>
+  <g fill="#64748b">
+    <circle cx="347" cy="168" r="5"/>
+    <circle cx="412" cy="361" r="5"/>
+  </g>
+  <g font-size="18" fill="#475569" text-anchor="middle">
+    <text x="334" y="154" text-anchor="start">Kernersville</text>
+    <text x="412" y="389">High Point</text>
+  </g>
+  <g fill="#0d213c">
+    <circle cx="185" cy="191" r="9"/>
+    <circle cx="615" cy="223" r="9"/>
+  </g>
+  <g font-size="26" font-weight="700" fill="#0d213c" text-anchor="middle">
+    <text x="185" y="167">Winston-Salem</text>
+    <text x="615" y="199">Greensboro</text>
+  </g>
+</svg>

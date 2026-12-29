@@ -118,7 +118,7 @@ const sectionClass = "mx-auto max-w-6xl px-4 py-10 sm:px-6";
       )} and {count(example.vms, "virtual machine", "virtual machines")}:
       about {formatUsd(exampleQuote.total)} a month.
     </p>
-    <div class="mt-6 max-w-2xl overflow-x-auto">
+    <div class="mt-6 max-w-2xl overflow-x-auto" role="region" aria-label="Worked example prices" tabindex="0">
       <table class="w-full border-collapse text-left">
         <caption class="sr-only">Monthly price for the worked example, line by line</caption>
         <thead>
@@ -149,7 +149,7 @@ const sectionClass = "mx-auto max-w-6xl px-4 py-10 sm:px-6";
 
   <section aria-labelledby="compare" class={sectionClass}>
     <h2 id="compare">What each tier includes</h2>
-    <div class="mt-6 overflow-x-auto">
+    <div class="mt-6 overflow-x-auto" role="region" aria-label="Comparison of the tiers" tabindex="0">
       <table class="w-full min-w-[48rem] border-collapse text-left align-top text-sm">
         <caption class="sr-only">Comparison of the tiers</caption>
         <thead>
