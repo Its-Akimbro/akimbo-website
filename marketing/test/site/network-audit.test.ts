@@ -72,7 +72,7 @@ describe("/services/network-audit", () => {
     const after = text(region(audit(), "After the audit"));
 
     expect(after).toMatch(/if you cancel[^.]*remaining credits stop/i);
-    expect(after).toMatch(/doesn't apply to Essentials or to projects/i);
+    expect(after).toMatch(/doesn't apply to projects/i);
   });
 
   it("says the inventory comes with the report and goes live in the Client Portal on a Plan", () => {

@@ -60,13 +60,13 @@ const reasons = [
 
   <section aria-labelledby="services" class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <h2 id="services">Services</h2>
-    <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
         SERVICE_SUMMARIES.map((service) => (
           <li
             class:list={[
               "relative flex flex-col rounded-lg p-6",
-              service.startHere ? "border-2 border-navy bg-slate-50" : "border border-slate-200",
+              service.startHere ? "border-2 border-navy bg-slate-50 sm:col-span-2" : "border border-slate-200",
             ]}
           >
             {service.startHere && (

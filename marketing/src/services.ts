@@ -8,6 +8,7 @@ export const SERVICES = {
   "network-audit": { name: "Network audit" },
   "managed-networking": { name: "Managed networking" },
   "servers-virtualisation": { name: "Servers and virtualisation" },
+  "vmware-migration": { name: "VMware migration" },
   "network-projects": { name: "Network projects" },
 } as const satisfies Record<string, { name: string }>;
 

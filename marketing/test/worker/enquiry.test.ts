@@ -176,6 +176,7 @@ describe("enquiry validation", () => {
       "network-audit",
       "managed-networking",
       "servers-virtualisation",
+      "vmware-migration",
       "network-projects",
     ]) {
       const response = await submit(site(), { ...validEnquiry, service });

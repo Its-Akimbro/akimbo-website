@@ -42,12 +42,14 @@ describe("home page", () => {
       "Network audit",
       "Managed networking",
       "Servers and virtualisation",
+      "VMware migration",
       "Network projects",
     ]);
     expect(tiles.map(tileLink)).toEqual([
       ["/services/network-audit/"],
       ["/services/managed-networking/"],
       ["/services/servers-virtualisation/"],
+      ["/services/vmware-migration/"],
       ["/services/network-projects/"],
     ]);
   });

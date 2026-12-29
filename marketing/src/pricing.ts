@@ -3,7 +3,7 @@
 // one-file PR. All amounts are whole US dollars, excluding sales tax.
 
 /** The month these prices were set, as "YYYY-MM". */
-export const PRICES_AS_OF = "2026-11";
+export const PRICES_AS_OF = "2026-12";
 
 export const CURRENCY = "USD";
 
@@ -21,7 +21,7 @@ export const AUDIT = {
   creditWindowDays: 60,
   /** The credit is spread evenly over this many months, and stops if the Plan does. */
   creditMonths: 12,
-  /** The tiers that earn the credit. Essentials and projects don't. */
+  /** The tiers that earn the credit. Projects don't. */
   creditTiers: ["managed", "managed-servers"],
   walkthroughMinutes: { min: 60, max: 90 },
 } as const;
@@ -29,7 +29,7 @@ export const AUDIT = {
 /** How a Plan is priced: a base price per site, then per-unit add-ons. */
 export const PLAN_BASIS = {
   devicesIncludedPerSite: 10,
-  perExtraDevice: 15,
+  perExtraDevice: 25,
   perExtraSite: 150,
 } as const;
 
@@ -41,7 +41,15 @@ export const SERVER_ADDONS = {
   perVm: 100,
 } as const;
 
-export type TierId = "essentials" | "managed" | "managed-servers";
+/** Moving a business's virtual machines off VMware: a fixed-price project. */
+export const VMWARE_MOVE = {
+  priceFrom: 3500,
+  /** The largest move the starting price covers; anything bigger is quoted. */
+  maxHosts: 2,
+  maxVms: 10,
+} as const;
+
+export type TierId = "managed" | "managed-servers";
 
 /** Response targets, in business hours unless "next business day". */
 export interface ResponseTargets {
@@ -119,28 +127,12 @@ const MANAGED_RESPONSE: ResponseTargets = {
 
 export const TIERS: readonly Tier[] = [
   {
-    id: "essentials",
-    name: "Essentials",
-    fromPerSite: 175,
-    coversServers: false,
-    includes:
-      "24/7 monitoring, firmware updates, config backup and live documentation in the Client Portal. Fault fixes are billed hourly.",
-    servers: "Not covered",
-    response: {
-      critical: "4 business hours",
-      high: "Next business day",
-      normal: "Next business day",
-    },
-    outOfHours: `Billed at ${HOURLY.outOfHoursMultiplier}× the hourly rate`,
-    onSite: "Billed hourly",
-  },
-  {
     id: "managed",
     name: "Managed",
     fromPerSite: 395,
     coversServers: false,
     includes:
-      "Everything in Essentials, plus fault fixes and routine changes on covered equipment, firewall and security-policy management, and a quarterly review.",
+      "24/7 monitoring, firmware updates, config backup and live documentation in the Client Portal, plus fault fixes and routine changes on covered equipment, firewall and security-policy management, and a quarterly review.",
     servers: "Not covered",
     response: MANAGED_RESPONSE,
     outOfHours: "Best-effort response to critical issues, with no time guarantee",
@@ -232,7 +224,7 @@ export function count(n: number, one: string, many: string): string {
   return `${n} ${n === 1 ? one : many}`;
 }
 
-/** The one worked example on /plans (ticket #14). */
+/** The one worked example on /plans. */
 export const WORKED_EXAMPLE = {
   headcount: 40,
   plan: {
