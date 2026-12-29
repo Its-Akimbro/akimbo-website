@@ -30,7 +30,7 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       "On Managed and above: an on-site visit when a covered fault can't be fixed remotely",
     ],
     forYou: [
-      "You have 10–100 staff, one or more offices, and no one in-house looking after the network.",
+      "You have someone looking after IT, but no network specialist.",
       "You want someone watching the network so you don't have to.",
       "You'd like your setup written down, and kept that way.",
     ],

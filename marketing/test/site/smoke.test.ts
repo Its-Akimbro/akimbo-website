@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isServiceSlug } from "../../src/services";
@@ -119,6 +119,29 @@ describe("built site", () => {
 
     expect(maps).not.toEqual([]);
     expect(maps.filter((url) => !isSameSite(url) || !servedFile(url.pathname))).toEqual([]);
+  });
+
+  it("says it works on site across Forsyth County, and names Greensboro nowhere, the map included", () => {
+    const about = pages().find((page) => page.path === "/about/")!;
+    const map = about.html
+      .querySelectorAll("img")
+      .find((img) => /service area: Winston-Salem and the rest of Forsyth County$/.test(img.getAttribute("alt") ?? ""));
+    expect(map, "no Forsyth County map on /about/").toBeDefined();
+    const mapUrl = new URL(map!.getAttribute("src")!, SITE_ORIGIN);
+    const drawing = readFileSync(join(DIST, mapUrl.pathname), "utf8");
+
+    expect(readableText(about).join(" ")).toContain(
+      "on site anywhere in Winston-Salem and the rest of Forsyth County",
+    );
+    for (const place of ["Forsyth County", "Winston-Salem", "Kernersville", "Clemmons", "Lewisville"]) {
+      expect(drawing).toContain(place);
+    }
+    expect(drawing).not.toContain("Greensboro");
+    expect(
+      pages()
+        .filter((page) => /Greensboro/i.test(page.html.toString()))
+        .map((page) => page.path),
+    ).toEqual([]);
   });
 
   it("loads nothing from a third-party origin, except Turnstile on /contact", () => {

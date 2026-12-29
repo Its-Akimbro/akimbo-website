@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { CERTIFICATIONS, CITY_REGION, FOUNDER_NAME, FOUNDER_PHOTO, YEARS_OF_EXPERIENCE } from "../placeholders";
 import { AUDIT, formatUsd } from "../pricing";
 import { SERVICE_SUMMARIES } from "../service-summaries";
-import { AUDIT_CTA } from "../site";
+import { AUDIT_CTA, SERVICE_AREA } from "../site";
 
 const steps = [
   {
@@ -24,7 +24,7 @@ const steps = [
 const reasons = [
   {
     title: "Infrastructure specialists",
-    body: "Networks, servers and virtualisation are all we do. No desktops, no help desk, so all of our attention goes on what keeps you connected.",
+    body: "Networks, servers and virtualisation are all we do. We don't do desktops or a help desk, so we work alongside your IT person, not instead of them.",
   },
   {
     title: "Everything documented, and visible to you",
@@ -32,7 +32,7 @@ const reasons = [
   },
   {
     title: "Local and remote",
-    body: `On site across ${CITY_REGION} when it's needed, and remote support wherever you are.`,
+    body: `On site across ${SERVICE_AREA} when it's needed, and remote support wherever you are.`,
   },
 ];
 ---
@@ -49,8 +49,8 @@ const reasons = [
         }
       </h1>
       <p class="mt-5 max-w-2xl text-lg">
-        Reliable Wi-Fi, secure firewalls, servers with backups checked, and documentation you can actually read. Start with a
-        fixed-price audit so you know exactly what you've got.
+        Your IT person keeps the users and the help desk. We look after the firewall, switches, Wi-Fi and servers, and
+        document all of it. Start with a fixed-price audit so you know exactly what you've got.
       </p>
       <div class="mt-8">
         <AuditCta>{`${AUDIT_CTA.label} · ${formatUsd(AUDIT.price)}`}</AuditCta>

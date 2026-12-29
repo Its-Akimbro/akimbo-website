@@ -8,6 +8,7 @@ import {
   FOUNDER_STORY,
   YEARS_OF_EXPERIENCE,
 } from "../placeholders";
+import { SERVICE_AREA } from "../site";
 import serviceAreaMap from "../assets/service-area-map.svg";
 ---
 
@@ -40,6 +41,10 @@ import serviceAreaMap from "../assets/service-area-map.svg";
         Akimbo does infrastructure only: networks, servers and virtualisation. We don't do desktop support or a help
         desk, so all of our attention goes on the parts that keep your business connected.
       </p>
+      <p class="mt-4">
+        That makes us a good match for a business with an IT person but no network specialist. They keep the users and the
+        help desk, and we look after the network and servers underneath.
+      </p>
     </div>
     <section aria-labelledby="credentials">
       <h2 id="credentials" class="text-h3">Credentials</h2>
@@ -54,7 +59,7 @@ import serviceAreaMap from "../assets/service-area-map.svg";
       <div>
         <h2 id="service-area">Where we work</h2>
         <p class="mt-4">
-          We come on site anywhere in {CITY_REGION}, shown on the map, and manage networks remotely wherever you are.
+          We come on site anywhere in {SERVICE_AREA}, shown on the map, and manage networks remotely wherever you are.
         </p>
         <p class="mt-4">Not sure whether you're covered? Ask when you book and we'll tell you.</p>
       </div>
@@ -63,7 +68,7 @@ import serviceAreaMap from "../assets/service-area-map.svg";
           src={serviceAreaMap.src}
           width={serviceAreaMap.width}
           height={serviceAreaMap.height}
-          alt={`Map of Akimbo's on-site service area: ${CITY_REGION}`}
+          alt={`Map of Akimbo's on-site service area: ${SERVICE_AREA}`}
           loading="lazy"
           class="h-auto w-full rounded-lg"
         />
