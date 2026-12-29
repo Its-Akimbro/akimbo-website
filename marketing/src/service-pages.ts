@@ -1,7 +1,8 @@
-// Copy for the three pages on the shared service-page template
+// Copy for the pages on the shared service-page template
 // (src/components/ServicePage.astro). The Network Audit has its own page.
 // What each Plan tier includes follows the pricing decision (issue #14).
-// Prices belong in the pricing module (#32), so none are written here.
+// Prices belong in the pricing module (#32), so any shown here are read from it.
+import { count, CURRENCY, formatUsd, SERVER_TIER, VMWARE_MOVE } from "./pricing";
 import type { ServiceSlug } from "./services";
 
 export interface ServicePageContent {
@@ -25,9 +26,9 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       "Firmware and security updates",
       "Configuration backups for every covered device",
       "Live documentation of your network in the Client Portal",
-      "On Managed and above: fault fixes and routine changes on covered equipment",
-      "On Managed and above: firewall and security-policy management, and a quarterly review",
-      "On Managed and above: an on-site visit when a covered fault can't be fixed remotely",
+      "Fault fixes and routine changes on covered equipment",
+      "Firewall and security-policy management, and a quarterly review",
+      "An on-site visit when a covered fault can't be fixed remotely",
     ],
     forYou: [
       "You have someone looking after IT, but no network specialist.",
@@ -36,10 +37,10 @@ export const SERVICE_PAGES: ServicePageContent[] = [
     ],
     notForYou: [
       "You need desktop, laptop or help-desk support. We only look after networks, servers and virtualisation.",
-      "You need a guaranteed 24/7 response. Alerts are answered in support hours, and out of hours on a best-effort basis on Managed and above.",
+      "You need a guaranteed 24/7 response. Alerts are answered in support hours, and out of hours on a best-effort basis.",
     ],
     pricing:
-      "Managed networking comes with every Plan. Essentials covers monitoring, updates and configuration backups, with fixes billed by the hour. Managed adds fault fixes, routine changes and firewall management. Plans are priced per site, by the number of network devices.",
+      "Managed networking comes with every Plan, including fault fixes, routine changes and firewall management. Plans are priced per site, by the number of network devices.",
   },
   {
     slug: "servers-virtualisation",
@@ -65,6 +66,30 @@ export const SERVICE_PAGES: ServicePageContent[] = [
     ],
     pricing:
       "Servers and virtualisation are covered by the Managed + Servers plan. One physical server or host is included, and further servers, hosts and managed virtual machines are added per unit.",
+  },
+  {
+    slug: "vmware-migration",
+    summary:
+      "Your virtual machines moved off VMware and onto Proxmox VE, with a way back if something goes wrong. One fixed price, agreed before work starts.",
+    included: [
+      "A check of your hosts, storage and backups before anything moves",
+      "A written plan for the move, including how to go back",
+      "Proxmox VE installed and set up on your hosts",
+      "Your virtual machines moved, then checked with you one by one",
+      "The switch-over planned outside your working hours",
+      "Updated documentation when the job is done",
+    ],
+    forYou: [
+      "Your VMware renewal is coming up, and the price no longer makes sense for a few hosts.",
+      "You're on vSphere 8. Broadcom ends general support for it on October 11, 2027.",
+      "You have an IT person who would rather not do their first move alone.",
+    ],
+    notForYou: [
+      "You rely on software or hardware that its maker only supports on VMware.",
+      "You want to stay on VMware and only need a better licence price.",
+      `You want ongoing care for your servers. That's the ${SERVER_TIER.name} Plan, which can take over once the move is done.`,
+    ],
+    pricing: `From ${formatUsd(VMWARE_MOVE.priceFrom)} for ${count(VMWARE_MOVE.maxHosts, "host", "hosts")} with up to ${count(VMWARE_MOVE.maxVms, "virtual machine", "virtual machines")}. Larger moves are quoted at a fixed price before work starts. Hardware, licences and any Proxmox VE subscription are quoted separately. Prices are in ${CURRENCY}, excluding any applicable sales tax.`,
   },
   {
     slug: "network-projects",

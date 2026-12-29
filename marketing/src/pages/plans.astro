@@ -22,6 +22,7 @@ import {
   tier,
   TIERS,
   TRAVEL,
+  VMWARE_MOVE,
   WORKED_EXAMPLE,
 } from "../pricing";
 
@@ -65,7 +66,7 @@ const sectionClass = "mx-auto max-w-6xl px-4 py-10 sm:px-6";
       One tier covers all of a client's sites. Networking, servers and virtualisation only: no
       desktops, no help desk.
     </p>
-    <ul class="mt-6 grid gap-6 md:grid-cols-3">
+    <ul class="mt-6 grid gap-6 md:grid-cols-2">
       {
         TIERS.map((t) => (
           <li class="flex flex-col rounded-lg border border-slate-200 bg-slate-50 p-6">
@@ -151,7 +152,7 @@ const sectionClass = "mx-auto max-w-6xl px-4 py-10 sm:px-6";
   <section aria-labelledby="compare" class={sectionClass}>
     <h2 id="compare">What each tier includes</h2>
     <div class="mt-6 overflow-x-auto" role="region" aria-label="Comparison of the tiers" tabindex="0">
-      <table class="w-full min-w-[48rem] border-collapse text-left align-top text-sm">
+      <table class="w-full min-w-[40rem] border-collapse text-left align-top text-sm">
         <caption class="sr-only">Comparison of the tiers</caption>
         <thead>
           <tr class="border-b-2 border-slate-200">
@@ -257,7 +258,16 @@ const sectionClass = "mx-auto max-w-6xl px-4 py-10 sm:px-6";
         Out of hours is {HOURLY.outOfHoursMultiplier}× the rate and public holidays {HOURLY.holidayMultiplier}×,
         each with a {count(HOURLY.multiplierMinimumHours, "hour", "hours")} minimum.
       </li>
-      <li>No block-hour packs. Projects are fixed-price bids based on your audit findings.</li>
+    </ul>
+
+    <h3 class="mt-8">Projects</h3>
+    <ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5">
+      <li>Projects are fixed-price bids based on your audit findings.</li>
+      <li>
+        <a href="/services/vmware-migration/" class="text-blue underline hover:text-blue-dark">Moving off VMware</a>{" "}
+        starts at {formatUsd(VMWARE_MOVE.priceFrom)} for {count(VMWARE_MOVE.maxHosts, "host", "hosts")} with up to{" "}
+        {count(VMWARE_MOVE.maxVms, "virtual machine", "virtual machines")}.
+      </li>
     </ul>
 
     <h3 class="mt-8">Travel</h3>

@@ -21,7 +21,7 @@ A message a prospective Audit Client or Customer sends through the Marketing Sit
 _Avoid_: Lead, ticket, contact
 
 **Plan**:
-A month-to-month managed-services subscription for a Customer's sites, in one of three tiers: Essentials, Managed, or Managed + Servers.
+A month-to-month managed-services subscription for a Customer's sites, in one of two tiers: Managed or Managed + Servers.
 _Avoid_: Contract, package, subscription
 
 **Portal User**:

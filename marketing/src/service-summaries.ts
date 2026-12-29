@@ -1,7 +1,7 @@
 // One line per service for the home-page tiles and the services hub, in
 // the order they're shown: the Network Audit first, as the entry offer.
 // Every price comes from the pricing module (#32).
-import { AUDIT, formatUsd, SERVER_TIER, tier } from "./pricing";
+import { AUDIT, formatUsd, SERVER_TIER, tier, VMWARE_MOVE } from "./pricing";
 import { SERVICES, type ServiceSlug } from "./services";
 
 export interface ServiceSummary {
@@ -47,12 +47,17 @@ export const SERVICE_SUMMARIES: readonly ServiceSummary[] = [
   withPage("managed-networking", {
     tagline: "Your firewall, switches and Wi-Fi monitored, updated and looked after.",
     fit: "you have an IT person, but no network specialist.",
-    billing: `Monthly on any Plan, from ${formatUsd(tier("essentials").fromPerSite)} a site`,
+    billing: `Monthly on a Plan, from ${formatUsd(tier("managed").fromPerSite)} a site`,
   }),
   withPage("servers-virtualisation", {
     tagline: "Servers and virtual machines patched and watched, with restores tested.",
     fit: "you run servers on site, or aren't sure your backups would restore.",
     billing: `Monthly on ${SERVER_TIER.name}, from ${formatUsd(SERVER_TIER.fromPerSite)} a site`,
+  }),
+  withPage("vmware-migration", {
+    tagline: "Your virtual machines moved off VMware and onto Proxmox VE.",
+    fit: "your VMware renewal is coming up, or you're still on vSphere 8.",
+    billing: `Fixed price, from ${formatUsd(VMWARE_MOVE.priceFrom)}`,
   }),
   withPage("network-projects", {
     tagline: "New offices, moves, Wi-Fi upgrades and rack clean-ups.",

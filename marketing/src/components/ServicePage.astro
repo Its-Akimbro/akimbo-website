@@ -12,6 +12,8 @@ interface Props {
 
 const { page } = Astro.props;
 const { name } = SERVICES[page.slug];
+// Mid-sentence, only a plain capital drops: "managed networking", but "VMware migration".
+const nameInSentence = name.replace(/^[A-Z](?=[a-z])/, (initial) => initial.toLowerCase());
 ---
 
 <BaseLayout title={name} description={page.summary}>
@@ -64,7 +66,7 @@ const { name } = SERVICES[page.slug];
       <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
         <AuditCta />
         <a href={contactHref(page.slug)} class="font-semibold text-blue underline hover:text-blue-dark">
-          Or ask a question about {name.toLowerCase()}
+          Or ask a question about {nameInSentence}
         </a>
       </div>
     </div>

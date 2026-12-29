@@ -3,7 +3,7 @@
 // from the pricing module (ticket #34, spec #28; prices and terms from #14).
 import AuditCta from "../../components/AuditCta.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { AUDIT, AUDIT_CREDIT_PLANS_TEXT, count, CURRENCY, formatUsd, pricesAsOfLabel, tier } from "../../pricing";
+import { AUDIT, AUDIT_CREDIT_PLANS_TEXT, count, CURRENCY, formatUsd, pricesAsOfLabel } from "../../pricing";
 import { contactHref, SERVICES } from "../../services";
 import { AUDIT_CTA } from "../../site";
 
@@ -86,8 +86,7 @@ const sectionClass = "mx-auto max-w-6xl px-4 py-10 sm:px-6";
       There's no separate onboarding fee.
     </p>
     <p class="mt-2 max-w-3xl">
-      If you cancel the Plan before then, the remaining credits stop. The credit doesn't apply to {tier("essentials").name}{" "}
-      or to projects.
+      If you cancel the Plan before then, the remaining credits stop. The credit doesn't apply to projects.
     </p>
 
     <h3 class="mt-8">Your inventory in the Client Portal</h3>

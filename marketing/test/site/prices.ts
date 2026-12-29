@@ -1,4 +1,4 @@
-import { AUDIT, HOURLY, PLAN_BASIS, SERVER_ADDONS, TIERS } from "../../src/pricing";
+import { AUDIT, HOURLY, PLAN_BASIS, SERVER_ADDONS, TIERS, VMWARE_MOVE } from "../../src/pricing";
 import { dollarAmounts } from "./dist";
 
 /** Every single price the pricing module publishes (not computed totals). */
@@ -12,6 +12,7 @@ export const MODULE_PRICES: ReadonlySet<number> = new Set([
   SERVER_ADDONS.perVm,
   HOURLY.standard,
   HOURLY.onPlan,
+  VMWARE_MOVE.priceFrom,
 ]);
 
 /** Dollar amounts in some text that aren't among the module's prices. */
